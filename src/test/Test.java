@@ -79,6 +79,10 @@ public class Test {
 		System.out.println("Test 7");
 		System.out.println(s.traerEntrada(LocalDate.of(2019, 10, 8)));
 		
+		//Otro enfoque, mismo metodo.
+		System.out.println("Test 7 - B");
+		System.out.println(s.traerEntrada2(LocalDate.of(2019, 10, 8)));
+		
 		System.out.println("Test 8");
 		System.out.println(s.traerConferencia(LocalDate.of(2019, 10, 9)));
 		

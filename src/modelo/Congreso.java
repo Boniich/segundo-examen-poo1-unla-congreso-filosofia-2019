@@ -123,6 +123,7 @@ public class Congreso {
 		}
 		return conferencias;
 	}
+	
 
 	public List<Entrada> traerEntrada(LocalDate dia) {
 		List<Conferencia> conferenciasDia = this.traerConferencia(dia);
@@ -137,6 +138,30 @@ public class Congreso {
 	
 		return entradasDia;
 	}
+	
+	//Otro enfoque, mismo metodo.
+	public List<Entrada> traerEntrada2(LocalDate dia) {
+		List<Conferencia> conferenciasDia = this.traerConferencia(dia);
+		List<Entrada> entradasDia = new ArrayList<Entrada>();
+		int i = 0;
+		boolean encontrado = false;
+		for(Entrada d: lstEntradas) {
+			while(i < conferenciasDia.size() && !encontrado) {
+				if(conferenciasDia.get(i).equals(d.getConferencia())) {
+					entradasDia.add(d);
+					encontrado = true;
+				}
+				i++;
+			}
+			encontrado = false;
+			i = 0;
+		}
+		
+	
+		return entradasDia;
+	}
+	
+	
 	
 	public double calcularBalance(LocalDate dia) {
 		List<Conferencia> conferenciasDia = this.traerConferencia(dia);
